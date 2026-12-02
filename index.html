@@ -103,10 +103,50 @@
             -webkit-text-fill-color: var(--accent-blue);
         }
 
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
         nav ul {
             display: flex;
             list-style: none;
             gap: 2rem;
+        }
+
+        /* Sits outside the link list so it stays visible on phones, where the list is hidden. */
+        .language-switch {
+            display: flex;
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .language-switch button {
+            background: transparent;
+            border: 0;
+            color: var(--text-color);
+            font: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 0.4rem 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-switch button:hover {
+            color: var(--accent-green);
+        }
+
+        .language-switch button[aria-pressed="true"] {
+            background: var(--accent-green-transparent);
+            color: var(--accent-green);
+        }
+
+        .language-switch button:focus-visible {
+            outline: 2px solid var(--accent-green);
+            outline-offset: -2px;
         }
 
         nav a {
@@ -714,6 +754,17 @@
                 grid-template-columns: 1fr;
             }
 
+            /* A smaller logo leaves room beside it for the language switch; on the narrowest
+               phones the switch wraps below instead of running off the screen. */
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            header {
+                flex-wrap: wrap;
+                row-gap: 1rem;
+            }
+
             nav ul {
                 display: none;
             }
@@ -892,38 +943,42 @@
 
         <nav>
             <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                 <!--                <li><a href="#contact">Contact</a></li>-->
             </ul>
+            <div class="language-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
         </nav>
     </header>
 
     <section class="hero">
         <div class="hero-content">
-            <span class="hero-greeting">Hello! My name is</span>
+            <span class="hero-greeting" data-i18n="hero.greeting">Hello! My name is</span>
             <h1 class="hero-title">Antony Brenes</h1>
-            <h2 class="hero-subtitle">Senior Full-Stack & AI Product Engineer</h2>
+            <h2 class="hero-subtitle" data-i18n="hero.title">Senior Full-Stack & AI Product Engineer</h2>
 
             <div class="hero-description">
                 <div class="about-text">
                     <p class="terminal-text">
-                        <span class="terminal-text-variable">ABOUT=</span>"Systems Engineer with 9+ years of experience building scalable web
+                        <span class="terminal-text-variable">ABOUT=</span><span data-i18n="hero.about">"Systems Engineer with 9+ years of experience building scalable web
                         applications, ERP/CRM platforms and AI-powered automation. I take complex products from zero to
                         production with Laravel, Vue, Node.js, Google Cloud, AWS and Cloudflare, working remotely with
-                        teams and clients in the US, Canada and the UK."
+                        teams and clients in the US, Canada and the UK."</span>
                     </p>
                     <p class="terminal-text">
-                        <span class="terminal-text-variable">ACHIEVEMENTS=</span>"Engineered and optimized platforms serving <b>+500K users</b>, cut
+                        <span class="terminal-text-variable">ACHIEVEMENTS=</span><span data-i18n="hero.achievements">"Engineered and optimized platforms serving <b>+500K users</b>, cut
                         manual business workflows from days to seconds with custom automation, and built AI
-                        data-extraction pipelines that run in production."
+                        data-extraction pipelines that run in production."</span>
                         <span class="blinking-cursor"></span>
                     </p>
                 </div>
             </div>
 
-            <a href="mailto:antonybrenescruz@gmail.com" class="cta-button">Get In Touch</a>
+            <a href="mailto:antonybrenescruz@gmail.com" class="cta-button" data-i18n="hero.contact">Get In Touch</a>
 
             <div class="social-links">
                 <!-- <a href="https://www.upwork.com/freelancers/~01ba3fa0d17239ee41" target="_blank"
@@ -944,7 +999,7 @@
     </section>
 
     <section id="skills" class="tech-stack-section" style="min-height: 100dvh">
-        <h2 class="tech-stack-title">SKILLS</h2>
+        <h2 class="tech-stack-title" data-i18n="skills.title">SKILLS</h2>
 
         <div class="hexagon-grid">
             <div class="hexagon-item">
@@ -1009,7 +1064,7 @@
 
         <div class="skill-groups">
         <div class="glass-card skill-group">
-            <h3 class="skill-group-title">Backend &amp; Architecture</h3>
+            <h3 class="skill-group-title" data-i18n="skills.backend">Backend &amp; Architecture</h3>
             <div class="skill-tags">
                 <span class="skill-tag">PHP</span>
                 <span class="skill-tag">Laravel</span>
@@ -1017,14 +1072,14 @@
                 <span class="skill-tag">Fastify</span>
                 <span class="skill-tag">Express</span>
                 <span class="skill-tag">Python</span>
-                <span class="skill-tag">REST APIs</span>
-                <span class="skill-tag">System Design</span>
-                <span class="skill-tag">Embedded Systems / Integrations</span>
+                <span class="skill-tag" data-i18n="skills.rest">REST APIs</span>
+                <span class="skill-tag" data-i18n="skills.systemDesign">System Design</span>
+                <span class="skill-tag" data-i18n="skills.embedded">Embedded Systems / Integrations</span>
             </div>
         </div>
 
         <div class="glass-card skill-group">
-            <h3 class="skill-group-title">Frontend &amp; Apps</h3>
+            <h3 class="skill-group-title" data-i18n="skills.frontend">Frontend &amp; Apps</h3>
             <div class="skill-tags">
                 <span class="skill-tag">JavaScript</span>
                 <span class="skill-tag">TypeScript</span>
@@ -1038,21 +1093,21 @@
         </div>
 
         <div class="glass-card skill-group">
-            <h3 class="skill-group-title">AI &amp; Automation</h3>
+            <h3 class="skill-group-title" data-i18n="skills.ai">AI &amp; Automation</h3>
             <div class="skill-tags">
-                <span class="skill-tag">OpenAI &amp; Gemini APIs</span>
-                <span class="skill-tag">Local models with Ollama</span>
-                <span class="skill-tag">OCR &amp; document parsing</span>
-                <span class="skill-tag">Image analysis</span>
-                <span class="skill-tag">Process automation</span>
+                <span class="skill-tag" data-i18n="skills.llmApis">OpenAI &amp; Gemini APIs</span>
+                <span class="skill-tag" data-i18n="skills.localModels">Local models with Ollama</span>
+                <span class="skill-tag" data-i18n="skills.ocr">OCR &amp; document parsing</span>
+                <span class="skill-tag" data-i18n="skills.imageAnalysis">Image analysis</span>
+                <span class="skill-tag" data-i18n="skills.processAutomation">Process automation</span>
             </div>
         </div>
 
         <div class="glass-card skill-group">
-            <h3 class="skill-group-title">Data, Cloud &amp; DevOps</h3>
+            <h3 class="skill-group-title" data-i18n="skills.data">Data, Cloud &amp; DevOps</h3>
             <div class="skill-tags">
                 <span class="skill-tag">MySQL</span>
-                <span class="skill-tag">SQL optimization</span>
+                <span class="skill-tag" data-i18n="skills.sqlOptimization">SQL optimization</span>
                 <span class="skill-tag">Google Cloud</span>
                 <span class="skill-tag">AWS</span>
                 <span class="skill-tag">Cloudflare</span>
@@ -1064,12 +1119,12 @@
         </div>
         </div>
 
-        <p class="skill-languages">Languages: English (Professional Working Proficiency), Spanish (native)</p>
+        <p class="skill-languages" data-i18n="skills.languages">Languages: English (Professional Working Proficiency), Spanish (native)</p>
     </section>
 
     <section id="projects" class="projects-section">
         <div class="section-header">
-            <h2 class="section-title">Recent Projects</h2>
+            <h2 class="section-title" data-i18n="projects.title">Recent Projects</h2>
         </div>
 
         <div class="projects-grid">
@@ -1087,12 +1142,12 @@
                         <span class="project-tag">AI/OCR</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.manyue">
                         Multimodal LLMs turn receipts, statements and plain sentences into multi-currency transactions.
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/manyue.html" class="project-link">View Project</a>
+                        <a href="projects/manyue.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1110,12 +1165,12 @@
                         <span class="project-tag">Google Drive API</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.burnedfile">
                         Self-destructing Google Drive links with view limits, country and device rules, and an access log.
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/burnedfile.html" class="project-link">View Project</a>
+                        <a href="projects/burnedfile.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1133,12 +1188,12 @@
                         <span class="project-tag">NPM</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.uigrid">
                         Tool to preview websites on different screen sizes in a unified grid view
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/uigrid.html" class="project-link">View Project</a>
+                        <a href="projects/uigrid.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1156,12 +1211,12 @@
                         <span class="project-tag">Javascript</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.elecciones">
                         A local vision model read 18,854 official actas, each one checked against its own arithmetic.
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/elecciones-hn-2025.html" class="project-link">View Project</a>
+                        <a href="projects/elecciones-hn-2025.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1179,12 +1234,12 @@
                         <span class="project-tag">macOS</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.hmon">
                         A macOS menu bar monitor for temperature, CPU, memory, disk and battery.
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/hmon.html" class="project-link">View Project</a>
+                        <a href="projects/hmon.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1199,15 +1254,15 @@
                         <span class="project-tag">CLI</span>
                         <span class="project-tag">FTP</span>
                         <span class="project-tag">colorama</span>
-                        <span class="project-tag">Open source</span>
+                        <span class="project-tag" data-i18n="projects.openSource">Open source</span>
                     </div>
 
-                    <p>
+                    <p data-i18n="projects.mftp">
                         A command-line FTP client with recursive uploads, deletes and a real sync.
                     </p>
 
                     <div class="project-links">
-                        <a href="projects/mftp.html" class="project-link">View Project</a>
+                        <a href="projects/mftp.html" class="project-link" data-i18n="projects.view">View Project</a>
                     </div>
                 </div>
             </div>
@@ -1256,6 +1311,55 @@
           </p> -->
         </footer>
 </div>
+
+<script src="/i18n.js"></script>
+<script>
+    // Spanish for every data-i18n key on this page. The English lives in the HTML above.
+    siteLanguage.setup({
+        'page.title': 'MilanDroid | Ingeniero Senior Full-Stack y de Productos con IA',
+
+        'nav.about': 'Sobre mí',
+        'nav.skills': 'Habilidades',
+        'nav.projects': 'Proyectos',
+
+        'hero.greeting': '¡Hola! Mi nombre es',
+        'hero.title': 'Ingeniero Senior Full-Stack y de Productos con IA',
+        'hero.about': '"Ingeniero en Sistemas con más de 9 años de experiencia construyendo aplicaciones web escalables, '
+            + 'plataformas ERP/CRM y automatización con IA. Llevo productos complejos de cero a producción con '
+            + 'Laravel, Vue, Node.js, Google Cloud, AWS y Cloudflare, trabajando de forma remota con equipos y '
+            + 'clientes en Estados Unidos, Canadá y el Reino Unido."',
+        'hero.achievements': '"Diseñé y optimicé plataformas que atienden a <b>+500K usuarios</b>, reduje flujos de '
+            + 'trabajo manuales de días a segundos con automatización a la medida, y construí pipelines de '
+            + 'extracción de datos con IA que corren en producción."',
+        'hero.contact': 'Contáctame',
+
+        'skills.title': 'HABILIDADES',
+        'skills.backend': 'Backend y arquitectura',
+        'skills.frontend': 'Frontend y apps',
+        'skills.ai': 'IA y automatización',
+        'skills.data': 'Datos, nube y DevOps',
+        'skills.rest': 'APIs REST',
+        'skills.systemDesign': 'Diseño de sistemas',
+        'skills.embedded': 'Sistemas embebidos / Integraciones',
+        'skills.llmApis': 'APIs de OpenAI y Gemini',
+        'skills.localModels': 'Modelos locales con Ollama',
+        'skills.ocr': 'OCR y lectura de documentos',
+        'skills.imageAnalysis': 'Análisis de imágenes',
+        'skills.processAutomation': 'Automatización de procesos',
+        'skills.sqlOptimization': 'Optimización de SQL',
+        'skills.languages': 'Idiomas: inglés (nivel profesional), español (nativo)',
+
+        'projects.title': 'Proyectos recientes',
+        'projects.view': 'Ver proyecto',
+        'projects.openSource': 'Código abierto',
+        'projects.manyue': 'IA multimodal convierte facturas, estados de cuenta y frases en transacciones multimoneda.',
+        'projects.burnedfile': 'Enlaces de Google Drive que se autodestruyen, con límite de vistas, reglas por país y dispositivo.',
+        'projects.uigrid': 'Herramienta para ver un sitio web en varios tamaños de pantalla en una sola cuadrícula.',
+        'projects.elecciones': 'Un modelo de visión local leyó 18,854 actas oficiales y validó la aritmética de cada una.',
+        'projects.hmon': 'Monitor en la barra de menú de macOS para temperatura, CPU, memoria, disco y batería.',
+        'projects.mftp': 'Cliente FTP de línea de comandos con subidas y borrados recursivos y una sincronización real.',
+    });
+</script>
 
 <script type="module">
     import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.module.min.js';
