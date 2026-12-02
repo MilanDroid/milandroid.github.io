@@ -564,6 +564,28 @@ a {
     .terminal-body { font-size: 0.7rem; }
 }
 
+/* Below this width the back link, the language switch and the main button no longer share one row,
+   and a sticky header on two rows takes too much of a phone screen. The back link keeps only its arrow;
+   the label is hidden visually but still read out, so the link keeps its name for screen readers. */
+@media (max-width: 560px) {
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.2rem;
+    }
+
+    .back-link-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
 }

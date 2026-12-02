@@ -1,0 +1,35 @@
+/* The EN | ES switch in every page's header. Shared by the home page and the project pages, which
+   both define the colour tokens used here. The switching itself lives in /i18n.js. */
+
+.language-switch {
+    display: flex;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.language-switch button {
+    background: transparent;
+    border: 0;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-switch button:hover {
+    color: var(--accent-green);
+}
+
+.language-switch button[aria-pressed="true"] {
+    background: var(--accent-green-transparent);
+    color: var(--accent-green);
+}
+
+.language-switch button:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: -2px;
+}

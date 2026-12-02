@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="/language-switch.css">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -18,9 +19,13 @@
 
 <header class="topbar">
     <div class="wrap topbar-inner">
-        <a href="/index.html#projects" class="back-link">&larr; Back to projects</a>
+        <a href="/index.html#projects" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to projects</span></a>
         <div class="topbar-actions">
-            <a href="https://github.com/MilanDroid/hmon" class="btn btn-primary" target="_blank" rel="noopener">Source on GitHub &nearr;</a>
+            <div class="language-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+            <a href="https://github.com/MilanDroid/hmon" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="source-on-github">Source on GitHub &nearr;</a>
         </div>
     </div>
 </header>
@@ -28,9 +33,9 @@
 <main class="wrap">
 
     <section class="hero">
-        <p class="eyebrow">macOS &middot; native</p>
+        <p class="eyebrow" data-i18n="macos-native">macOS &middot; native</p>
         <h1>hmon</h1>
-        <p class="lede">
+        <p class="lede" data-i18n="a-menu-bar-monitor-for-apple">
             A menu bar monitor for Apple Silicon. Temperature, CPU, memory, disk, network and
             battery &mdash; 35 sensors, sampled every two seconds, in a popover that stays out of
             the way until you ask for it.
@@ -46,7 +51,7 @@
     </section>
 
     <section class="section">
-        <h2>Install and run</h2>
+        <h2 data-i18n="install-and-run">Install and run</h2>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -60,7 +65,7 @@
 <span class="c-dim"># release build, ad-hoc signed .app, copied to ~/Applications and launched</span></pre>
             </div>
         </div>
-        <p class="section-sub">
+        <p class="section-sub" data-i18n="needs-macos-13-or-later-and">
             Needs macOS 13 or later and the Swift 5.9 toolchain from the Xcode 15 Command Line
             Tools. There is no dock icon &mdash; look to the right side of the menu bar. Free and
             MIT licensed.
@@ -68,18 +73,18 @@
     </section>
 
     <section class="section">
-        <h2>Reading sensors Apple does not publish</h2>
-        <p class="section-sub">
+        <h2 data-i18n="reading-sensors-apple-does-not-publish">Reading sensors Apple does not publish</h2>
+        <p class="section-sub" data-i18n="thermal-data-on-apple-silicon-is">
             Thermal data on Apple Silicon is not part of any public API.
         </p>
         <div class="prose">
-            <p>
+            <p data-i18n="apple-silicon-thermal-sensors-are-exposed">
                 Apple Silicon thermal sensors are exposed through the private
                 <code>IOHIDEventSystemClient</code> interface. There is no header for it and no
                 supported entry point, so hmon resolves the symbols at runtime and matches on
                 temperature event services directly.
             </p>
-            <p>
+            <p data-i18n="everything-else-comes-from-documented-ground">
                 Everything else comes from documented ground: <code>IOKit</code> for battery and
                 disk, host statistics for CPU and memory, and interface counters differenced across
                 samples for network throughput.
@@ -88,27 +93,27 @@
     </section>
 
     <section class="section">
-        <h2>How a reading reaches the menu bar</h2>
+        <h2 data-i18n="how-a-reading-reaches-the-menu">How a reading reaches the menu bar</h2>
 
         <div class="diagram">
             <svg viewBox="0 0 900 300" role="img" aria-labelledby="hmon-title">
-                <title id="hmon-title">Sensor sources feeding a sampler, a model and the SwiftUI popover</title>
+                <title id="hmon-title" data-i18n="sensor-sources-feeding-a-sampler-a">Sensor sources feeding a sampler, a model and the SwiftUI popover</title>
 
                 <rect x="16" y="30" width="184" height="42" rx="6" class="d-box-warn"/>
                 <text x="108" y="50" class="d-label" text-anchor="middle">IOHIDEventSystemClient</text>
-                <text x="108" y="65" class="d-label-sm" text-anchor="middle">private &middot; temperature</text>
+                <text x="108" y="65" class="d-label-sm" text-anchor="middle" data-i18n="private-temperature">private &middot; temperature</text>
 
                 <rect x="16" y="86" width="184" height="42" rx="6" class="d-box"/>
                 <text x="108" y="106" class="d-label" text-anchor="middle">IOKit</text>
-                <text x="108" y="121" class="d-label-sm" text-anchor="middle">battery &middot; disk</text>
+                <text x="108" y="121" class="d-label-sm" text-anchor="middle" data-i18n="battery-disk">battery &middot; disk</text>
 
                 <rect x="16" y="142" width="184" height="42" rx="6" class="d-box"/>
-                <text x="108" y="162" class="d-label" text-anchor="middle">host statistics</text>
-                <text x="108" y="177" class="d-label-sm" text-anchor="middle">CPU &middot; memory</text>
+                <text x="108" y="162" class="d-label" text-anchor="middle" data-i18n="host-statistics">host statistics</text>
+                <text x="108" y="177" class="d-label-sm" text-anchor="middle" data-i18n="cpu-memory">CPU &middot; memory</text>
 
                 <rect x="16" y="198" width="184" height="42" rx="6" class="d-box"/>
-                <text x="108" y="218" class="d-label" text-anchor="middle">interface counters</text>
-                <text x="108" y="233" class="d-label-sm" text-anchor="middle">network, differenced</text>
+                <text x="108" y="218" class="d-label" text-anchor="middle" data-i18n="interface-counters">interface counters</text>
+                <text x="108" y="233" class="d-label-sm" text-anchor="middle" data-i18n="network-differenced">network, differenced</text>
 
                 <path d="M204 51 H264 V128" class="d-line"/>
                 <path d="M204 107 H264" class="d-line"/>
@@ -118,20 +123,20 @@
 
                 <rect x="300" y="106" width="170" height="60" rx="6" class="d-box-accent"/>
                 <text x="385" y="130" class="d-label-accent" text-anchor="middle">DispatchSourceTimer</text>
-                <text x="385" y="148" class="d-label-sm" text-anchor="middle">every 2.0s &middot; own queue</text>
+                <text x="385" y="148" class="d-label-sm" text-anchor="middle" data-i18n="every-2-0s-own-queue">every 2.0s &middot; own queue</text>
 
                 <path d="M474 136 H522" class="d-line" marker-end="url(#hm-a)"/>
 
                 <rect x="526" y="106" width="150" height="60" rx="6" class="d-box"/>
                 <text x="601" y="130" class="d-label" text-anchor="middle">StatsModel</text>
-                <text x="601" y="148" class="d-label-sm" text-anchor="middle">rolling 5m series</text>
+                <text x="601" y="148" class="d-label-sm" text-anchor="middle" data-i18n="rolling-5m-series">rolling 5m series</text>
 
                 <path d="M680 122 H728" class="d-line" marker-end="url(#hm-a)"/>
                 <path d="M680 152 H728" class="d-line" marker-end="url(#hm-a)"/>
 
                 <rect x="732" y="70" width="152" height="52" rx="6" class="d-box-accent"/>
-                <text x="808" y="92" class="d-label-accent" text-anchor="middle">status item</text>
-                <text x="808" y="108" class="d-label-sm" text-anchor="middle">the always-on strip</text>
+                <text x="808" y="92" class="d-label-accent" text-anchor="middle" data-i18n="status-item">status item</text>
+                <text x="808" y="108" class="d-label-sm" text-anchor="middle" data-i18n="the-always-on-strip">the always-on strip</text>
 
                 <rect x="732" y="142" width="152" height="52" rx="6" class="d-box-accent"/>
                 <text x="808" y="164" class="d-label-accent" text-anchor="middle">PopoverView</text>
@@ -144,41 +149,41 @@
                 </defs>
             </svg>
         </div>
-        <p class="diagram-caption">
+        <p class="diagram-caption" data-i18n="sampling-runs-on-its-own-queue">
             Sampling runs on its own queue so a slow sensor read never stutters the UI.
         </p>
     </section>
 
     <section class="section">
-        <h2>What each section shows</h2>
+        <h2 data-i18n="what-each-section-shows">What each section shows</h2>
         <div class="grid">
             <div class="card">
-                <h3>Temperature</h3>
-                <p>CPU, GPU and battery in &deg;C, each with its own bar, over a shared 5-minute sparkline.</p>
+                <h3 data-i18n="temperature">Temperature</h3>
+                <p data-i18n="cpu-gpu-and-battery-in-c">CPU, GPU and battery in &deg;C, each with its own bar, over a shared 5-minute sparkline.</p>
             </div>
             <div class="card">
                 <h3>CPU</h3>
-                <p>Total load with a per-core breakdown behind a disclosure, plus a 5-minute trace.</p>
+                <p data-i18n="total-load-with-a-per-core">Total load with a per-core breakdown behind a disclosure, plus a 5-minute trace.</p>
             </div>
             <div class="card">
-                <h3>Memory</h3>
-                <p>Used against total, as a percentage and as a series.</p>
+                <h3 data-i18n="memory">Memory</h3>
+                <p data-i18n="used-against-total-as-a-percentage">Used against total, as a percentage and as a series.</p>
             </div>
             <div class="card">
-                <h3>Disk</h3>
-                <p>Used and free, with the percentage the Finder does not put in front of you.</p>
+                <h3 data-i18n="disk">Disk</h3>
+                <p data-i18n="used-and-free-with-the-percentage">Used and free, with the percentage the Finder does not put in front of you.</p>
             </div>
             <div class="card">
-                <h3>Network</h3>
-                <p>Down and up in KB/s, differenced from interface counters between samples.</p>
+                <h3 data-i18n="network">Network</h3>
+                <p data-i18n="down-and-up-in-kb-s">Down and up in KB/s, differenced from interface counters between samples.</p>
             </div>
             <div class="card">
-                <h3>Battery</h3>
-                <p>Health as macOS reports it, with the raw numbers behind that figure: cycles, design capacity, voltage, current draw.</p>
+                <h3 data-i18n="battery">Battery</h3>
+                <p data-i18n="health-as-macos-reports-it-with">Health as macOS reports it, with the raw numbers behind that figure: cycles, design capacity, voltage, current draw.</p>
             </div>
         </div>
 
-        <div class="note" style="margin-top:1.5rem;">
+        <div class="note" style="margin-top:1.5rem;" data-i18n="battery-health-shown-honestly-the-headline">
             <strong>Battery health, shown honestly.</strong> The headline percentage is what macOS
             reports, and it is labelled as such. Underneath, hmon shows the raw ratio it was derived
             from &mdash; full charge against design capacity &mdash; because those two numbers
@@ -187,8 +192,8 @@
     </section>
 
     <section class="section">
-        <h2>The interface</h2>
-        <p class="section-sub">
+        <h2 data-i18n="the-interface">The interface</h2>
+        <p class="section-sub" data-i18n="click-the-menu-bar-item-for">
             Click the menu bar item for the popover. The switch on each section header decides what
             the menu bar shows; the popover itself always shows everything.
         </p>
@@ -196,21 +201,21 @@
             <figure class="screenshot portrait">
                 <a href="/assets/hmon-popover.webp" target="_blank" rel="noopener">
                     <img src="/assets/hmon-popover.webp" width="602" height="1856" loading="lazy"
-                         alt="The hmon popover open under its menu bar item: CPU and GPU temperature, CPU load, memory, disk, network and battery health">
+                         alt="The hmon popover open under its menu bar item: CPU and GPU temperature, CPU load, memory, disk, network and battery health" data-i18n-alt="alt-the-hmon-popover-open-under-its">
                 </a>
-                <figcaption><strong>The popover</strong>, open under its menu bar item.</figcaption>
+                <figcaption data-i18n="the-popover-open-under-its-menu"><strong>The popover</strong>, open under its menu bar item.</figcaption>
             </figure>
             <figure class="screenshot portrait">
                 <a href="/assets/hmon-sensors.webp" target="_blank" rel="noopener">
                     <img src="/assets/hmon-sensors.webp" width="574" height="738" loading="lazy"
-                         alt="The All sensors list expanded: PMU die, calibration and device probes with their temperatures, each badged C for CPU or G for GPU">
+                         alt="The All sensors list expanded: PMU die, calibration and device probes with their temperatures, each badged C for CPU or G for GPU" data-i18n-alt="alt-the-all-sensors-list-expanded-pmu">
                 </a>
-                <figcaption><strong>All sensors</strong>, each badged C or G by silicon family.</figcaption>
+                <figcaption data-i18n="all-sensors-each-badged-c-or"><strong>All sensors</strong>, each badged C or G by silicon family.</figcaption>
             </figure>
         </div>
 
-        <h3>The menu bar strip</h3>
-        <p class="section-sub">
+        <h3 data-i18n="the-menu-bar-strip">The menu bar strip</h3>
+        <p class="section-sub" data-i18n="rendered-here-rather-than-screenshotted-since">
             Rendered here rather than screenshotted, since it is only ever a line of text.
         </p>
         <div class="terminal">
@@ -227,27 +232,29 @@
     </section>
 
     <section class="section">
-        <h2>Sources</h2>
+        <h2 data-i18n="sources">Sources</h2>
         <div class="table-scroll">
             <table class="kv">
-                <tr><th>Sensors.swift</th><td>Runtime symbol resolution for the private HID event system; temperature services matched and read as floats.</td></tr>
-                <tr><th>SystemStats.swift</th><td>CPU, memory, disk and network counters from documented interfaces.</td></tr>
-                <tr><th>Battery.swift</th><td>Health, cycles, capacity, voltage and current draw, kept separate because the arithmetic behind "health" deserves its own file.</td></tr>
-                <tr><th>StatsModel.swift</th><td>The 2-second timer, the rolling 5-minute series, and the deltas that turn counters into rates.</td></tr>
-                <tr><th>PopoverView.swift</th><td>SwiftUI popover, sections and the sparkline drawing.</td></tr>
-                <tr><th>DesktopWidget.swift</th><td>The desktop-level presentation.</td></tr>
-                <tr><th>LaunchAtLogin.swift</th><td><code>ServiceManagement</code> registration behind the toggle.</td></tr>
-                <tr><th>AppDelegate.swift</th><td>Status item ownership and anchoring the popover to it.</td></tr>
+                <tr><th>Sensors.swift</th><td data-i18n="runtime-symbol-resolution-for-the-private">Runtime symbol resolution for the private HID event system; temperature services matched and read as floats.</td></tr>
+                <tr><th>SystemStats.swift</th><td data-i18n="cpu-memory-disk-and-network-counters">CPU, memory, disk and network counters from documented interfaces.</td></tr>
+                <tr><th>Battery.swift</th><td data-i18n="health-cycles-capacity-voltage-and-current">Health, cycles, capacity, voltage and current draw, kept separate because the arithmetic behind "health" deserves its own file.</td></tr>
+                <tr><th>StatsModel.swift</th><td data-i18n="the-2-second-timer-the-rolling">The 2-second timer, the rolling 5-minute series, and the deltas that turn counters into rates.</td></tr>
+                <tr><th>PopoverView.swift</th><td data-i18n="swiftui-popover-sections-and-the-sparkline">SwiftUI popover, sections and the sparkline drawing.</td></tr>
+                <tr><th>DesktopWidget.swift</th><td data-i18n="the-desktop-level-presentation">The desktop-level presentation.</td></tr>
+                <tr><th>LaunchAtLogin.swift</th><td data-i18n="servicemanagement-registration-behind-the-toggle"><code>ServiceManagement</code> registration behind the toggle.</td></tr>
+                <tr><th>AppDelegate.swift</th><td data-i18n="status-item-ownership-and-anchoring-the">Status item ownership and anchoring the popover to it.</td></tr>
             </table>
         </div>
     </section>
 
-    <div class="foot wrap">
+    <div class="foot wrap" data-i18n="hmon-built-by-milandroid-all-projects">
         <span>hmon &mdash; built by MilanDroid</span>
         <span><a href="/index.html#projects">All projects</a></span>
     </div>
 
 </main>
 
+<script src="/i18n.js"></script>
+<script src="hmon.es.js"></script>
 </body>
 </html>

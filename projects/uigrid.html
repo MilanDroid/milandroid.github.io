@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="/language-switch.css">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -18,9 +19,13 @@
 
 <header class="topbar">
     <div class="wrap topbar-inner">
-        <a href="/index.html#projects" class="back-link">&larr; Back to projects</a>
+        <a href="/index.html#projects" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to projects</span></a>
         <div class="topbar-actions">
-            <a href="https://www.npmjs.com/package/uigrid-view" class="btn btn-primary" target="_blank" rel="noopener">npm package &nearr;</a>
+            <div class="language-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+            <a href="https://www.npmjs.com/package/uigrid-view" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="npm-package">npm package &nearr;</a>
         </div>
     </div>
 </header>
@@ -28,9 +33,9 @@
 <main class="wrap">
 
     <section class="hero">
-        <p class="eyebrow">CLI tool &middot; npm &middot; open source</p>
+        <p class="eyebrow" data-i18n="cli-tool-npm-open-source">CLI tool &middot; npm &middot; open source</p>
         <h1>UIGrid</h1>
-        <p class="lede">
+        <p class="lede" data-i18n="preview-your-website-on-every-screen">
             Preview your website on every screen size at once. One command opens a grid of eight
             device frames pointed at the same URL, so a responsive bug shows up in the frame it
             breaks in rather than after you have resized the window twelve times.
@@ -46,7 +51,7 @@
     </section>
 
     <section class="section">
-        <h2>Install and run</h2>
+        <h2 data-i18n="install-and-run">Install and run</h2>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -71,11 +76,11 @@
 <span class="c-dim">Press Ctrl+C to stop the server</span></pre>
             </div>
         </div>
-        <p class="section-sub">
+        <p class="section-sub" data-i18n="it-works-against-anything-already-serving">
             It works against anything already serving &mdash; Vite, Next.js, Create React App, a
             staging URL &mdash; because it only ever points frames at a URL you give it.
         </p>
-        <div class="note">
+        <div class="note" data-i18n="some-pages-refuse-to-load-in">
             <strong>Some pages refuse to load in a frame.</strong> Every device is an iframe, so a
             site that forbids embedding &mdash; with an <code>X-Frame-Options</code> header or a
             <code>frame-ancestors</code> policy &mdash; stays blank. Many public sites do; your own
@@ -84,14 +89,14 @@
     </section>
 
     <section class="section">
-        <h2>The eight frames</h2>
-        <p class="section-sub">
+        <h2 data-i18n="the-eight-frames">The eight frames</h2>
+        <p class="section-sub" data-i18n="drawn-to-relative-scale-this-is">
             Drawn to relative scale. This is the actual device list the tool ships with.
         </p>
 
         <div class="diagram">
             <svg viewBox="0 0 900 260" role="img" aria-labelledby="uigrid-title">
-                <title id="uigrid-title">The eight device viewports UIGrid renders, drawn to one shared scale</title>
+                <title id="uigrid-title" data-i18n="the-eight-device-viewports-uigrid-renders">The eight device viewports UIGrid renders, drawn to one shared scale</title>
 
                 <rect x="29.7" y="163.3" width="20.6" height="36.7" rx="4" class="d-box"/>
                 <text x="40" y="218" class="d-label-sm" text-anchor="middle">iPhone SE</text>
@@ -114,34 +119,34 @@
                 <text x="425" y="232" class="d-label-sm" text-anchor="middle">1024&times;600</text>
 
                 <rect x="492.4" y="160.4" width="75.1" height="39.6" rx="4" class="d-box"/>
-                <text x="530" y="218" class="d-label-sm" text-anchor="middle">Desktop</text>
+                <text x="530" y="218" class="d-label-sm" text-anchor="middle" data-i18n="desktop">Desktop</text>
                 <text x="530" y="232" class="d-label-sm" text-anchor="middle">1366&times;720</text>
 
                 <rect x="597.2" y="140.6" width="105.6" height="59.4" rx="4" class="d-box-accent"/>
-                <text x="650" y="218" class="d-label-sm" text-anchor="middle">Desktop HD</text>
+                <text x="650" y="218" class="d-label-sm" text-anchor="middle" data-i18n="desktop-hd">Desktop HD</text>
                 <text x="650" y="232" class="d-label-sm" text-anchor="middle">1920&times;1080</text>
 
                 <rect x="719.6" y="120.8" width="140.8" height="79.2" rx="4" class="d-box-accent"/>
-                <text x="790" y="218" class="d-label-sm" text-anchor="middle">Desktop 4K</text>
+                <text x="790" y="218" class="d-label-sm" text-anchor="middle" data-i18n="desktop-4k">Desktop 4K</text>
                 <text x="790" y="232" class="d-label-sm" text-anchor="middle">2560&times;1440</text>
 
                 <path d="M16 200 H884" class="d-line-muted"/>
-                <text x="16" y="252" class="d-label-sm">one shared scale &middot; every frame points at the same URL, live</text>
+                <text x="16" y="252" class="d-label-sm" data-i18n="one-shared-scale-every-frame-points">one shared scale &middot; every frame points at the same URL, live</text>
             </svg>
         </div>
     </section>
 
     <section class="section">
-        <h2>The interface</h2>
-        <p class="section-sub">
+        <h2 data-i18n="the-interface">The interface</h2>
+        <p class="section-sub" data-i18n="real-captures-of-uigrid-serving-this">
             Real captures of UIGrid serving this portfolio, on a screen 1440 pixels wide.
         </p>
         <figure class="screenshot">
             <a href="/assets/uigrid-grid.webp" target="_blank" rel="noopener">
                 <img src="/assets/uigrid-grid.webp" width="2160" height="1350" loading="lazy"
-                     alt="UIGrid in a browser: a URL bar reading http://localhost:4101 above device frames for Desktop 4K, Desktop HD, Desktop, Nethub, iPad Pro and iPad Mini, each showing this portfolio's home page at its own width">
+                     alt="UIGrid in a browser: a URL bar reading http://localhost:4101 above device frames for Desktop 4K, Desktop HD, Desktop, Nethub, iPad Pro and iPad Mini, each showing this portfolio's home page at its own width" data-i18n-alt="alt-uigrid-in-a-browser-a-url">
             </a>
-            <figcaption>
+            <figcaption data-i18n="one-url-every-frame-type-a">
                 <strong>One URL, every frame.</strong> Type a new address in the bar and press Enter,
                 and all eight reload. The phones sit further down the same scrolling grid.
             </figcaption>
@@ -149,8 +154,8 @@
     </section>
 
     <section class="section">
-        <h2>On a phone</h2>
-        <p class="section-sub">
+        <h2 data-i18n="on-a-phone">On a phone</h2>
+        <p class="section-sub" data-i18n="the-two-phone-frames-from-the">
             The two phone frames from the same grid. Eighteen pixels apart in width, and the name
             already needs a second line on the smaller one.
         </p>
@@ -158,14 +163,14 @@
             <figure class="screenshot portrait">
                 <a href="/assets/uigrid-iphone-14-pro.webp" target="_blank" rel="noopener">
                     <img src="/assets/uigrid-iphone-14-pro.webp" width="738" height="1608" loading="lazy"
-                         alt="UIGrid's iPhone 14 Pro frame, 393 by 852: the portfolio's logo, name on one line, title and about text stacked for a narrow screen">
+                         alt="UIGrid's iPhone 14 Pro frame, 393 by 852: the portfolio's logo, name on one line, title and about text stacked for a narrow screen" data-i18n-alt="alt-uigrid-s-iphone-14-pro-frame">
                 </a>
                 <figcaption><strong>iPhone 14 Pro</strong>, 393 &times; 852.</figcaption>
             </figure>
             <figure class="screenshot portrait">
                 <a href="/assets/uigrid-iphone-se.webp" target="_blank" rel="noopener">
                     <img src="/assets/uigrid-iphone-se.webp" width="738" height="1293" loading="lazy"
-                         alt="UIGrid's iPhone SE frame, 375 by 667: the same page, with the name wrapping onto two lines and less of the page fitting on screen">
+                         alt="UIGrid's iPhone SE frame, 375 by 667: the same page, with the name wrapping onto two lines and less of the page fitting on screen" data-i18n-alt="alt-uigrid-s-iphone-se-frame-375">
                 </a>
                 <figcaption><strong>iPhone SE</strong>, 375 &times; 667.</figcaption>
             </figure>
@@ -173,36 +178,38 @@
     </section>
 
     <section class="section">
-        <h2>How it is put together</h2>
-        <p class="section-sub">
+        <h2 data-i18n="how-it-is-put-together">How it is put together</h2>
+        <p class="section-sub" data-i18n="three-files-all-on-github">
             Three files, all <a href="https://github.com/MilanDroid/uigrid" target="_blank" rel="noopener">on GitHub</a>.
         </p>
         <div class="grid">
             <div class="card">
                 <h3>bin/cli.js</h3>
-                <p>Commander parses the arguments and decides whether a static server is needed at all.</p>
+                <p data-i18n="commander-parses-the-arguments-and-decides">Commander parses the arguments and decides whether a static server is needed at all.</p>
             </div>
             <div class="card">
                 <h3>src/server.js</h3>
-                <p>Express serves the grid interface and, optionally, the local directory you pointed it at.</p>
+                <p data-i18n="express-serves-the-grid-interface-and">Express serves the grid interface and, optionally, the local directory you pointed it at.</p>
             </div>
             <div class="card">
                 <h3>src/template.js</h3>
-                <p>The grid itself: one iframe per device size, each with the viewport it is named after.</p>
+                <p data-i18n="the-grid-itself-one-iframe-per">The grid itself: one iframe per device size, each with the viewport it is named after.</p>
             </div>
             <div class="card">
                 <h3>open</h3>
-                <p>The browser is launched for you, because a tool you have to go and open is a tool you forget to use.</p>
+                <p data-i18n="the-browser-is-launched-for-you">The browser is launched for you, because a tool you have to go and open is a tool you forget to use.</p>
             </div>
         </div>
     </section>
 
-    <div class="foot wrap">
+    <div class="foot wrap" data-i18n="uigrid-built-by-milandroid-v1-0">
         <span>UIGrid &mdash; built by MilanDroid &middot; v1.0.1 on npm</span>
         <span><a href="/index.html#projects">All projects</a></span>
     </div>
 
 </main>
 
+<script src="/i18n.js"></script>
+<script src="uigrid.es.js"></script>
 </body>
 </html>

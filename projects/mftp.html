@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="/language-switch.css">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -18,9 +19,13 @@
 
 <header class="topbar">
     <div class="wrap topbar-inner">
-        <a href="/index.html#projects" class="back-link">&larr; Back to projects</a>
+        <a href="/index.html#projects" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to projects</span></a>
         <div class="topbar-actions">
-            <a href="https://github.com/MilanDroid/mftp" class="btn btn-primary" target="_blank" rel="noopener">Source on GitHub &nearr;</a>
+            <div class="language-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+            <a href="https://github.com/MilanDroid/mftp" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="source-on-github">Source on GitHub &nearr;</a>
         </div>
     </div>
 </header>
@@ -28,9 +33,9 @@
 <main class="wrap">
 
     <section class="hero">
-        <p class="eyebrow">CLI tool &middot; Python &middot; open source</p>
+        <p class="eyebrow" data-i18n="cli-tool-python-open-source">CLI tool &middot; Python &middot; open source</p>
         <h1>mftp</h1>
-        <p class="lede">
+        <p class="lede" data-i18n="a-command-line-ftp-client-that">
             A command-line FTP client that says what it is doing. Recursive uploads and deletes,
             a sync that distinguishes uploading from replacing from skipping, and a password that
             never has to appear in your shell history.
@@ -47,15 +52,15 @@
         <figure class="screenshot">
             <a href="/assets/mftp-session.webp" target="_blank" rel="noopener">
                 <img src="/assets/mftp-session.webp" width="2160" height="1350"
-                     alt="A terminal running mftp: it connects to ftp.example.com, runs sync on ./dist, which replaces index.html and uploads a new script, then runs sync-skip on ./uploads, which skips an existing logo and uploads a new banner">
+                     alt="A terminal running mftp: it connects to ftp.example.com, runs sync on ./dist, which replaces index.html and uploads a new script, then runs sync-skip on ./uploads, which skips an existing logo and uploads a new banner" data-i18n-alt="alt-a-terminal-running-mftp-it-connects">
             </a>
-            <figcaption>
+            <figcaption data-i18n="a-deploy-in-two-commands-sync">
                 <strong>A deploy in two commands.</strong> <code>sync</code> replaces what is already
                 on the server and <code>sync-skip</code> leaves it alone. Each file says whether it was
                 uploaded, replaced or skipped.
             </figcaption>
         </figure>
-        <p class="section-sub" style="margin-top:1.25rem;">
+        <p class="section-sub" style="margin-top:1.25rem;" data-i18n="the-image-is-a-mock-up">
             The image is a mock-up: the server and files are invented, but every line is mftp's own
             output in its own colors. The blocks below are reproduced the same way, from the strings
             in <code>ftp_client.py</code>.
@@ -63,7 +68,7 @@
     </section>
 
     <section class="section">
-        <h2>Install</h2>
+        <h2 data-i18n="install">Install</h2>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -79,7 +84,7 @@
 <span class="c-prompt">$</span> <span class="c-white">mftp -H ftp.example.com -u myuser</span></pre>
             </div>
         </div>
-        <div class="note">
+        <div class="note" data-i18n="the-password-flag-is-the-one">
             <strong>The password flag is the one you should not use.</strong> Omitting
             <code>-p</code> makes the client prompt instead, which keeps the password out of your
             shell history &mdash; and out of the process list. The help text says so, and puts the
@@ -88,7 +93,7 @@
     </section>
 
     <section class="section">
-        <h2>Connecting</h2>
+        <h2 data-i18n="connecting">Connecting</h2>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -114,8 +119,8 @@
     </section>
 
     <section class="section">
-        <h2>Sync, and the three things it can do</h2>
-        <p class="section-sub">
+        <h2 data-i18n="sync-and-the-three-things-it">Sync, and the three things it can do</h2>
+        <p class="section-sub" data-i18n="sync-replaces-what-is-already-there">
             <code>sync</code> replaces what is already there; <code>sync-skip</code> leaves it
             alone. Each path reports which of the three branches it took, so a deploy log tells you
             what actually changed.
@@ -123,29 +128,29 @@
 
         <div class="diagram">
             <svg viewBox="0 0 900 280" role="img" aria-labelledby="sync-title">
-                <title id="sync-title">Decision tree for sync and sync-skip on each path</title>
+                <title id="sync-title" data-i18n="decision-tree-for-sync-and-sync">Decision tree for sync and sync-skip on each path</title>
 
                 <rect x="16" y="112" width="130" height="48" rx="6" class="d-box-accent"/>
-                <text x="81" y="132" class="d-label-accent" text-anchor="middle">local path</text>
-                <text x="81" y="148" class="d-label-sm" text-anchor="middle">file or folder</text>
+                <text x="81" y="132" class="d-label-accent" text-anchor="middle" data-i18n="local-path">local path</text>
+                <text x="81" y="148" class="d-label-sm" text-anchor="middle" data-i18n="file-or-folder">file or folder</text>
 
                 <path d="M150 136 H206" class="d-line" marker-end="url(#mf-a)"/>
 
                 <rect x="210" y="106" width="150" height="60" rx="6" class="d-box"/>
-                <text x="285" y="130" class="d-label" text-anchor="middle">exists remotely?</text>
+                <text x="285" y="130" class="d-label" text-anchor="middle" data-i18n="exists-remotely">exists remotely?</text>
                 <text x="285" y="148" class="d-label-sm" text-anchor="middle">file_exists()</text>
 
                 <path d="M364 122 H430 V64 H486" class="d-line" marker-end="url(#mf-a)"/>
                 <text x="410" y="56" class="d-label-sm" text-anchor="middle">no</text>
 
                 <rect x="490" y="40" width="180" height="48" rx="6" class="d-box"/>
-                <text x="580" y="70" class="d-label"><tspan class="d-label-accent">&uarr;</tspan> Uploading</text>
+                <text x="580" y="70" class="d-label" text-anchor="middle"><tspan class="d-label-accent">&uarr;</tspan> Uploading</text>
 
                 <path d="M364 150 H430 V150 H486" class="d-line" marker-end="url(#mf-a)"/>
-                <text x="412" y="142" class="d-label-sm" text-anchor="middle">yes</text>
+                <text x="412" y="142" class="d-label-sm" text-anchor="middle" data-i18n="yes">yes</text>
 
                 <rect x="490" y="126" width="180" height="48" rx="6" class="d-box-warn"/>
-                <text x="580" y="156" class="d-label">which command?</text>
+                <text x="580" y="156" class="d-label" text-anchor="middle" data-i18n="which-command">which command?</text>
 
                 <path d="M674 140 H716 V96 H758" class="d-line" marker-end="url(#mf-a)"/>
                 <rect x="762" y="72" width="126" height="48" rx="6" class="d-box"/>
@@ -157,7 +162,7 @@
                 <text x="825" y="208" class="d-label-sm" text-anchor="middle">sync-skip</text>
                 <text x="825" y="224" class="d-label" text-anchor="middle">&#8856; Skipped</text>
 
-                <text x="16" y="248" class="d-label-sm">a folder recurses, creating remote directories as it goes</text>
+                <text x="16" y="248" class="d-label-sm" data-i18n="a-folder-recurses-creating-remote-directories">a folder recurses, creating remote directories as it goes</text>
 
                 <defs>
                     <marker id="mf-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -167,7 +172,7 @@
             </svg>
         </div>
 
-        <h3>sync &mdash; replace what is already there</h3>
+        <h3 data-i18n="sync-replace-what-is-already-there">sync &mdash; replace what is already there</h3>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -189,7 +194,7 @@
             </div>
         </div>
 
-        <h3>sync-skip &mdash; leave what is already there</h3>
+        <h3 data-i18n="sync-skip-leave-what-is-already">sync-skip &mdash; leave what is already there</h3>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -210,8 +215,8 @@
     </section>
 
     <section class="section">
-        <h2>Removing things, including directories</h2>
-        <p class="section-sub">
+        <h2 data-i18n="removing-things-including-directories">Removing things, including directories</h2>
+        <p class="section-sub" data-i18n="rm-takes-as-many-paths-as">
             <code>rm</code> takes as many paths as you give it, notices when one is a directory,
             and recurses rather than failing.
         </p>
@@ -237,8 +242,8 @@
     </section>
 
     <section class="section">
-        <h2>When it goes wrong</h2>
-        <p class="section-sub">
+        <h2 data-i18n="when-it-goes-wrong">When it goes wrong</h2>
+        <p class="section-sub" data-i18n="failures-are-counted-not-swallowed-a">
             Failures are counted, not swallowed. A batch reports how many of its items actually
             succeeded.
         </p>
@@ -270,7 +275,7 @@
     </section>
 
     <section class="section">
-        <h2>The full command set</h2>
+        <h2 data-i18n="the-full-command-set">The full command set</h2>
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="terminal-dot dot-red"></span>
@@ -310,16 +315,16 @@ FTP Client - Available Commands
     </section>
 
     <section class="section">
-        <h2>Flags</h2>
+        <h2 data-i18n="flags">Flags</h2>
         <div class="table-scroll">
             <table class="kv">
-                <tr><th>-H, --host</th><td>FTP server hostname or IP address.</td></tr>
-                <tr><th>-u, --user</th><td>FTP username. Host and user are both required to connect on startup.</td></tr>
-                <tr><th>-p, --password</th><td>Not recommended &mdash; will prompt if omitted. Passwords with <code>|</code>, <code>&amp;</code>, <code>;</code> or <code>$</code> need single quotes if you insist on passing them.</td></tr>
-                <tr><th>-P, --port</th><td>FTP port. Defaults to 21.</td></tr>
+                <tr><th>-H, --host</th><td data-i18n="ftp-server-hostname-or-ip-address">FTP server hostname or IP address.</td></tr>
+                <tr><th>-u, --user</th><td data-i18n="ftp-username-host-and-user-are">FTP username. Host and user are both required to connect on startup.</td></tr>
+                <tr><th>-p, --password</th><td data-i18n="not-recommended-will-prompt-if-omitted">Not recommended &mdash; will prompt if omitted. Passwords with <code>|</code>, <code>&amp;</code>, <code>;</code> or <code>$</code> need single quotes if you insist on passing them.</td></tr>
+                <tr><th>-P, --port</th><td data-i18n="ftp-port-defaults-to-21">FTP port. Defaults to 21.</td></tr>
             </table>
         </div>
-        <div class="note" style="margin-top:1.5rem;">
+        <div class="note" style="margin-top:1.5rem;" data-i18n="runs-where-python-runs-macos-on">
             <strong>Runs where Python runs.</strong> macOS on Intel and Apple Silicon, every Linux
             distribution, Windows 10 and 11 &mdash; anything with Python 3.6 or newer. The only
             dependency is <code>colorama</code>, which is what makes the output above readable on
@@ -327,12 +332,14 @@ FTP Client - Available Commands
         </div>
     </section>
 
-    <div class="foot wrap">
+    <div class="foot wrap" data-i18n="mftp-built-by-milandroid-v1-0">
         <span>mftp &mdash; built by MilanDroid &middot; v1.0.0</span>
         <span><a href="/index.html#projects">All projects</a></span>
     </div>
 
 </main>
 
+<script src="/i18n.js"></script>
+<script src="mftp.es.js"></script>
 </body>
 </html>

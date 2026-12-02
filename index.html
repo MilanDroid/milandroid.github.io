@@ -5,6 +5,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
+    <link rel="stylesheet" href="/language-switch.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MilanDroid | Senior Full-Stack & AI Product Engineer</title>
@@ -113,40 +114,6 @@
             display: flex;
             list-style: none;
             gap: 2rem;
-        }
-
-        /* Sits outside the link list so it stays visible on phones, where the list is hidden. */
-        .language-switch {
-            display: flex;
-            border: 1px solid var(--glass-border);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .language-switch button {
-            background: transparent;
-            border: 0;
-            color: var(--text-color);
-            font: inherit;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            padding: 0.4rem 0.7rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .language-switch button:hover {
-            color: var(--accent-green);
-        }
-
-        .language-switch button[aria-pressed="true"] {
-            background: var(--accent-green-transparent);
-            color: var(--accent-green);
-        }
-
-        .language-switch button:focus-visible {
-            outline: 2px solid var(--accent-green);
-            outline-offset: -2px;
         }
 
         nav a {
@@ -948,6 +915,7 @@
                 <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
                 <!--                <li><a href="#contact">Contact</a></li>-->
             </ul>
+            <!-- Outside the link list so it stays visible on phones, where the list is hidden. -->
             <div class="language-switch" role="group" aria-label="Language / Idioma">
                 <button type="button" data-language="en" aria-pressed="true">EN</button>
                 <button type="button" data-language="es" aria-pressed="false">ES</button>
@@ -1313,53 +1281,7 @@
 </div>
 
 <script src="/i18n.js"></script>
-<script>
-    // Spanish for every data-i18n key on this page. The English lives in the HTML above.
-    siteLanguage.setup({
-        'page.title': 'MilanDroid | Ingeniero Senior Full-Stack y de Productos con IA',
-
-        'nav.about': 'Sobre mí',
-        'nav.skills': 'Habilidades',
-        'nav.projects': 'Proyectos',
-
-        'hero.greeting': '¡Hola! Mi nombre es',
-        'hero.title': 'Ingeniero Senior Full-Stack y de Productos con IA',
-        'hero.about': '"Ingeniero en Sistemas con más de 9 años de experiencia construyendo aplicaciones web escalables, '
-            + 'plataformas ERP/CRM y automatización con IA. Llevo productos complejos de cero a producción con '
-            + 'Laravel, Vue, Node.js, Google Cloud, AWS y Cloudflare, trabajando de forma remota con equipos y '
-            + 'clientes en Estados Unidos, Canadá y el Reino Unido."',
-        'hero.achievements': '"Diseñé y optimicé plataformas que atienden a <b>+500K usuarios</b>, reduje flujos de '
-            + 'trabajo manuales de días a segundos con automatización a la medida, y construí pipelines de '
-            + 'extracción de datos con IA que corren en producción."',
-        'hero.contact': 'Contáctame',
-
-        'skills.title': 'HABILIDADES',
-        'skills.backend': 'Backend y arquitectura',
-        'skills.frontend': 'Frontend y apps',
-        'skills.ai': 'IA y automatización',
-        'skills.data': 'Datos, nube y DevOps',
-        'skills.rest': 'APIs REST',
-        'skills.systemDesign': 'Diseño de sistemas',
-        'skills.embedded': 'Sistemas embebidos / Integraciones',
-        'skills.llmApis': 'APIs de OpenAI y Gemini',
-        'skills.localModels': 'Modelos locales con Ollama',
-        'skills.ocr': 'OCR y lectura de documentos',
-        'skills.imageAnalysis': 'Análisis de imágenes',
-        'skills.processAutomation': 'Automatización de procesos',
-        'skills.sqlOptimization': 'Optimización de SQL',
-        'skills.languages': 'Idiomas: inglés (nivel profesional), español (nativo)',
-
-        'projects.title': 'Proyectos recientes',
-        'projects.view': 'Ver proyecto',
-        'projects.openSource': 'Código abierto',
-        'projects.manyue': 'IA multimodal convierte facturas, estados de cuenta y frases en transacciones multimoneda.',
-        'projects.burnedfile': 'Enlaces de Google Drive que se autodestruyen, con límite de vistas, reglas por país y dispositivo.',
-        'projects.uigrid': 'Herramienta para ver un sitio web en varios tamaños de pantalla en una sola cuadrícula.',
-        'projects.elecciones': 'Un modelo de visión local leyó 18,854 actas oficiales y validó la aritmética de cada una.',
-        'projects.hmon': 'Monitor en la barra de menú de macOS para temperatura, CPU, memoria, disco y batería.',
-        'projects.mftp': 'Cliente FTP de línea de comandos con subidas y borrados recursivos y una sincronización real.',
-    });
-</script>
+<script src="/index.es.js"></script>
 
 <script type="module">
     import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.module.min.js';

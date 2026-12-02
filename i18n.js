@@ -46,24 +46,31 @@
         return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
     }
 
-    // spanishByKey: { key: 'Spanish HTML' } for every data-i18n key on the page, plus 'page.title'.
+    // spanishByKey: { key: 'Spanish HTML' } for every data-i18n and data-i18n-alt key on the page,
+    // plus 'page.title'.
     function setup(spanishByKey) {
         const translatableElements = Array.from(document.querySelectorAll('[data-i18n]'));
         const englishByElement = new Map(translatableElements.map(element => [element, element.innerHTML]));
+        const describedImages = Array.from(document.querySelectorAll('[data-i18n-alt]'));
+        const englishAltByImage = new Map(describedImages.map(image => [image, image.getAttribute('alt')]));
         const englishTitle = document.title;
         const switchButtons = Array.from(document.querySelectorAll('[data-language]'));
 
         function apply(language) {
             const inSpanish = language === 'es';
+            const textFor = (key, english) => (inSpanish && spanishByKey[key] !== undefined ? spanishByKey[key] : english);
 
             // innerHTML because some strings carry markup like <b>. Both languages come from the page's own
             // source, never from a visitor, so nothing untrusted reaches it.
             for (const element of translatableElements) {
-                const spanish = spanishByKey[element.dataset.i18n];
-                element.innerHTML = inSpanish && spanish !== undefined ? spanish : englishByElement.get(element);
+                element.innerHTML = textFor(element.dataset.i18n, englishByElement.get(element));
             }
 
-            document.title = inSpanish && spanishByKey['page.title'] ? spanishByKey['page.title'] : englishTitle;
+            for (const image of describedImages) {
+                image.setAttribute('alt', textFor(image.dataset.i18nAlt, englishAltByImage.get(image)));
+            }
+
+            document.title = textFor('page.title', englishTitle);
             document.documentElement.lang = language;
 
             for (const button of switchButtons) {
