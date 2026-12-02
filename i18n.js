@@ -2,7 +2,8 @@
 //
 // English is written in the HTML itself, so a page still reads correctly without JavaScript and search
 // engines index the English. This script only swaps Spanish in: each element marked data-i18n="key"
-// keeps its English, and the page hands over its Spanish text by the same keys.
+// keeps its English, and the page hands over its Spanish text by the same keys. The shared page parts
+// in /site-components.js hand over theirs through addSpanish().
 //
 // The first visit follows the browser's language settings; after that the visitor's own pick wins.
 (function () {
@@ -57,9 +58,17 @@
         return new Intl.DateTimeFormat(language, parts).format(date);
     }
 
-    // spanishByKey: { key: 'Spanish HTML' } for every data-i18n and data-i18n-alt key on the page,
-    // plus 'page.title'. Dates marked <time datetime="…" data-i18n-date> need no key.
-    function setup(spanishByKey) {
+    // Spanish for the shared page parts in /site-components.js, which register it before any page calls setup().
+    const sharedSpanishByKey = {};
+
+    function addSpanish(spanishByKey) {
+        Object.assign(sharedSpanishByKey, spanishByKey);
+    }
+
+    // pageSpanishByKey: { key: 'Spanish HTML' } for every data-i18n and data-i18n-alt key the page itself
+    // carries, plus 'page.title'. Dates marked <time datetime="…" data-i18n-date> need no key.
+    function setup(pageSpanishByKey) {
+        const spanishByKey = { ...sharedSpanishByKey, ...pageSpanishByKey };
         const translatableElements = Array.from(document.querySelectorAll('[data-i18n]'));
         const englishByElement = new Map(translatableElements.map(element => [element, element.innerHTML]));
         const describedImages = Array.from(document.querySelectorAll('[data-i18n-alt]'));
@@ -104,5 +113,5 @@
         apply(chooseLanguage(readSavedLanguage(), browserLanguages()));
     }
 
-    window.siteLanguage = { setup, chooseLanguage, formatEntryDate };
+    window.siteLanguage = { setup, addSpanish, chooseLanguage, formatEntryDate };
 })();

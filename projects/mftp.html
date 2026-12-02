@@ -11,24 +11,15 @@
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="project.css">
     <link rel="stylesheet" href="/language-switch.css">
+    <script src="/i18n.js"></script>
+    <script src="/site-components.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
-<header class="topbar">
-    <div class="wrap topbar-inner">
-        <a href="/index.html#projects" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to projects</span></a>
-        <div class="topbar-actions">
-            <div class="language-switch" role="group" aria-label="Language / Idioma">
-                <button type="button" data-language="en" aria-pressed="true">EN</button>
-                <button type="button" data-language="es" aria-pressed="false">ES</button>
-            </div>
-            <a href="https://github.com/MilanDroid/mftp" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="source-on-github">Source on GitHub &nearr;</a>
-        </div>
-    </div>
-</header>
+<site-topbar back="projects" action="source" action-href="https://github.com/MilanDroid/mftp"></site-topbar>
 
 <main class="wrap">
 
@@ -339,7 +330,6 @@ FTP Client - Available Commands
 
 </main>
 
-<script src="/i18n.js"></script>
 <script src="mftp.es.js"></script>
 </body>
 </html>

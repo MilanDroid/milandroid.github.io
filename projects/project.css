@@ -66,6 +66,12 @@ a {
 
 /* ---------- top bar ---------- */
 
+/* <site-topbar> (from /site-components.js) only carries the markup. Without this its own box would
+   become the sticky header's container, and the header would scroll away with it. */
+site-topbar {
+    display: contents;
+}
+
 .topbar {
     position: sticky;
     top: 0;

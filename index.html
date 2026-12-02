@@ -6,6 +6,8 @@
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
     <link rel="stylesheet" href="/language-switch.css">
+    <script src="/i18n.js"></script>
+    <script src="/site-components.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MilanDroid | Senior Full-Stack & AI Product Engineer</title>
@@ -925,10 +927,7 @@
                 <!--                <li><a href="#contact">Contact</a></li>-->
             </ul>
             <!-- Outside the link list so it stays visible on phones, where the list is hidden. -->
-            <div class="language-switch" role="group" aria-label="Language / Idioma">
-                <button type="button" data-language="en" aria-pressed="true">EN</button>
-                <button type="button" data-language="es" aria-pressed="false">ES</button>
-            </div>
+            <site-language-switch></site-language-switch>
         </nav>
     </header>
 
@@ -1294,7 +1293,6 @@
         </footer>
 </div>
 
-<script src="/i18n.js"></script>
 <script src="/index.es.js"></script>
 
 <script type="module">

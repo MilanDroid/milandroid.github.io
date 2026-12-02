@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "hmon | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "source-on-github": "Código en GitHub &nearr;",
     "macos-native": "macOS &middot; nativo",
     "a-menu-bar-monitor-for-apple": "Un monitor para la barra de menú en Macs con Apple Silicon. Temperatura, CPU, memoria, disco, red y batería &mdash; 35 sensores, leídos cada dos segundos, en un panel que no estorba hasta que lo abres.",
     "install-and-run": "Instalar y ejecutar",

@@ -11,6 +11,8 @@
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="/projects/project.css">
     <link rel="stylesheet" href="/language-switch.css">
+    <script src="/i18n.js"></script>
+    <script src="/site-components.js"></script>
     <link rel="stylesheet" href="blog.css">
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
@@ -18,17 +20,7 @@
 </head>
 <body>
 
-<header class="topbar">
-    <div class="wrap topbar-inner">
-        <a href="/index.html" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to home</span></a>
-        <div class="topbar-actions">
-            <div class="language-switch" role="group" aria-label="Language / Idioma">
-                <button type="button" data-language="en" aria-pressed="true">EN</button>
-                <button type="button" data-language="es" aria-pressed="false">ES</button>
-            </div>
-        </div>
-    </div>
-</header>
+<site-topbar back="home"></site-topbar>
 
 <main class="wrap">
 
@@ -109,7 +101,6 @@
 
 </main>
 
-<script src="/i18n.js"></script>
 <script src="index.es.js"></script>
 </body>
 </html>

@@ -11,24 +11,15 @@
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
     <link rel="stylesheet" href="project.css">
     <link rel="stylesheet" href="/language-switch.css">
+    <script src="/i18n.js"></script>
+    <script src="/site-components.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
-<header class="topbar">
-    <div class="wrap topbar-inner">
-        <a href="/index.html#projects" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to projects</span></a>
-        <div class="topbar-actions">
-            <div class="language-switch" role="group" aria-label="Language / Idioma">
-                <button type="button" data-language="en" aria-pressed="true">EN</button>
-                <button type="button" data-language="es" aria-pressed="false">ES</button>
-            </div>
-            <a href="https://milandroid.dev/eleccioneshn2025" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="live-site">Live site &nearr;</a>
-        </div>
-    </div>
-</header>
+<site-topbar back="projects" action="live" action-href="https://milandroid.dev/eleccioneshn2025"></site-topbar>
 
 <main class="wrap">
 
@@ -350,7 +341,6 @@
 
 </main>
 
-<script src="/i18n.js"></script>
 <script src="elecciones-hn-2025.es.js"></script>
 </body>
 </html>

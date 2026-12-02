@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "UIGrid | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "npm-package": "Paquete en npm &nearr;",
     "cli-tool-npm-open-source": "Herramienta de línea de comandos &middot; npm &middot; código abierto",
     "preview-your-website-on-every-screen": "Mira tu sitio web en todos los tamaños de pantalla a la vez. Un solo comando abre una cuadrícula de ocho marcos de dispositivos apuntando a la misma URL, así un error de diseño responsive aparece en el marco donde se rompe, y no después de redimensionar la ventana doce veces.",
     "install-and-run": "Instalar y ejecutar",

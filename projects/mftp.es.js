@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "mftp | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "source-on-github": "Código en GitHub &nearr;",
     "cli-tool-python-open-source": "Herramienta de línea de comandos &middot; Python &middot; código abierto",
     "a-command-line-ftp-client-that": "Un cliente FTP de línea de comandos que dice lo que está haciendo. Subidas y borrados recursivos, un sync que distingue entre subir, reemplazar y omitir, y una contraseña que nunca tiene que aparecer en el historial de tu terminal.",
     "a-deploy-in-two-commands-sync": "<strong>Un despliegue en dos comandos.</strong> <code>sync</code> reemplaza lo que ya está en el servidor y <code>sync-skip</code> lo deja como está. Cada archivo dice si se subió, se reemplazó o se omitió.",

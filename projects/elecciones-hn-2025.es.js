@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "Elecciones HN 2025 | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "live-site": "Ver el sitio &nearr;",
     "civic-data-2025": "Datos cívicos &middot; 2025",
     "an-independent-count-of-the-2025": "Un conteo independiente de la elección presidencial de Honduras 2025, extraído de las <em>actas</em> oficiales por un modelo de visión local y publicado departamento por departamento &mdash; junto a los números del propio CNE, para que cualquiera pueda comparar los dos.",
     "what-it-claims-and-what-it": "Lo que afirma, y lo que no",

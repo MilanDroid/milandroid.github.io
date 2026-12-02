@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "Burnedfile | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "live-site": "Ver el sitio &nearr;",
     "file-sharing-google-drive": "Compartir archivos &middot; Google Drive",
     "self-destructing-file-sharing-over-the": "Archivos que se autodestruyen, compartidos desde el <strong>propio</strong> Google Drive de quien los envía. El archivo queda en su Drive y ahí sigue siendo privado. Burnedfile genera un enlace restringido; cuando el enlace vence o se agotan sus vistas, el archivo se borra definitivamente del Drive de quien lo envió.",
     "home-the-pitch-and-beside-it": "<strong>Inicio.</strong> La propuesta y, a su lado, exactamente lo que verá quien reciba el archivo antes de abrirlo.",

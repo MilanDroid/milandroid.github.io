@@ -2,8 +2,6 @@
 // page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
 siteLanguage.setup({
     "page.title": "Manyue | MilanDroid",
-    "back-link": "Volver a los proyectos",
-    "live-site": "Ver el sitio &nearr;",
     "personal-finance-live-at-manyue-dev": "Finanzas personales &middot; en línea en manyue.dev",
     "a-ledger-for-a-household-that": "Un libro de cuentas para un hogar que maneja más de una moneda, al día sin tener que escribir. Toma una foto de un recibo, di una frase o entrégale un estado de cuenta &mdash; Manyue lo convierte en movimientos en la cuenta correcta, con la categoría correcta. Los recibos y estados de cuenta llegan como borradores, y nada de ellos se guarda hasta que lo confirmas.",
     "home-what-you-hold-in-each": "<strong>Inicio.</strong> Lo que tienes en cada moneda, los movimientos del mes, un año de saldo y el cashback que ganó cada tarjeta por mes.",

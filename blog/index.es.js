@@ -3,7 +3,6 @@
 // home page card in /index.es.js, so edit both together.
 siteLanguage.setup({
     'page.title': 'Blog | MilanDroid',
-    'back-link': 'Volver al inicio',
     'intro': 'Lo que construyo, explicado, de lo más nuevo a lo más viejo.',
     'tag.project': 'Proyecto',
     'summary.burnedfile': 'Enlaces de Google Drive que se autodestruyen, con límite de vistas, reglas por país y dispositivo.',
