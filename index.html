@@ -7,7 +7,7 @@
     <!-- End Cloudflare Web Analytics -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MilanDroid | Full-Stack Developer</title>
+    <title>MilanDroid | Senior Full-Stack & AI Product Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
@@ -435,55 +435,32 @@
             text-align: start;
         }
 
-        .skill-bars {
+        .skill-groups {
             display: grid;
             gap: 1.5rem;
             grid-template-columns: 1fr 1fr;
         }
 
-        .skill-item {
-            position: relative;
+        .skill-group {
+            padding: 1.5rem;
+            margin-bottom: 0;
         }
 
-        .skill-name {
+        .skill-group-title {
+            font-size: 1rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        .skill-progress {
-            height: 8px;
-            background: var(--glass-bg);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
-            border-radius: 4px;
-            position: relative;
-        }
-
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            animation: shine 2s infinite;
-        }
-
-        @keyframes shine {
-            0% {
-                transform: translateX(-100%);
-            }
-
-            100% {
-                transform: translateX(100%);
-            }
+        .skill-languages {
+            margin-top: 1.5rem;
+            text-align: center;
         }
 
         /* Projects Section */
@@ -556,7 +533,9 @@
             flex-wrap: wrap;
         }
 
-        .project-tag {
+        /* Skills reuse the project chips so both read as the same kind of label. */
+        .project-tag,
+        .skill-tag {
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
             background: var(--glass-bg);
@@ -729,9 +708,7 @@
         }
 
         @media (max-width: 768px) {
-            .skill-bars {
-                display: grid;
-                gap: 1.5rem;
+            .skill-groups {
                 grid-template-columns: 1fr;
             }
 
@@ -925,19 +902,19 @@
         <div class="hero-content">
             <span class="hero-greeting">Hello! My name is</span>
             <h1 class="hero-title">Antony Brenes</h1>
-            <h2 class="hero-subtitle">Full-Stack Developer</h2>
+            <h2 class="hero-subtitle">Senior Full-Stack & AI Product Engineer</h2>
 
             <div class="hero-description">
                 <div class="about-text">
                     <p class="terminal-text">
-                        <span class="terminal-text-variable">ABOUT=</span>"JS, PHP, Vue and Laravel expert. Currently, exploring ways to integrate AI into projects, leveraging different models and tools
-                        to automate processes and enhance efficiency."
+                        <span class="terminal-text-variable">ABOUT=</span>"Systems Engineer with 9+ years of experience building scalable web
+                        applications, ERP/CRM platforms and AI-powered automation. I take complex products from zero to
+                        production with Laravel, Vue, Node.js, Google Cloud, AWS and Cloudflare."
                     </p>
                     <p class="terminal-text">
-                        <span class="terminal-text-variable">ACHIEVEMENTS=</span>"I've made significant improvements in companies I've worked for, reducing
-                        processes from days to seconds, creating apps with <b>+500K users</b>, automation tools, and
-                        developing software that generates
-                        significant revenue."
+                        <span class="terminal-text-variable">ACHIEVEMENTS=</span>"Engineered and optimized platforms serving <b>+500K users</b>, cut
+                        manual business workflows from days to seconds with custom automation, and built AI
+                        data-extraction pipelines that run in production."
                         <span class="blinking-cursor"></span>
                     </p>
                 </div>
@@ -1027,107 +1004,62 @@
             </div>
         </div>
 
-        <div class="skill-bars">
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Frontend Development</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 92%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Backend Development</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 96%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Automation</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 90%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Database Management</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 88%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Cloud Services</span>
-                    <span>Mid-High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 75%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>DevOps</span>
-                    <span>Mid</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 68%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Project Management</span>
-                    <span>Mid-High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 80%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Teamwork</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 100%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>English</span>
-                    <span>(B2) Mid-High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 75%;"></div>
-                </div>
-            </div>
-
-            <div class="skill-item">
-                <div class="skill-name">
-                    <span>Spanish</span>
-                    <span>High</span>
-                </div>
-                <div class="skill-progress">
-                    <div class="progress-bar" style="width: 100%;"></div>
-                </div>
+        <div class="skill-groups">
+        <div class="glass-card skill-group">
+            <h3 class="skill-group-title">Backend &amp; Architecture</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">PHP</span>
+                <span class="skill-tag">Laravel</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Fastify</span>
+                <span class="skill-tag">Express</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">System Design</span>
             </div>
         </div>
+
+        <div class="glass-card skill-group">
+            <h3 class="skill-group-title">Frontend &amp; Apps</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">Vue</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Svelte</span>
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">Swift/SwiftUI</span>
+            </div>
+        </div>
+
+        <div class="glass-card skill-group">
+            <h3 class="skill-group-title">AI &amp; Automation</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">OpenAI &amp; Gemini APIs</span>
+                <span class="skill-tag">Local models with Ollama</span>
+                <span class="skill-tag">OCR &amp; document parsing</span>
+                <span class="skill-tag">Image analysis</span>
+                <span class="skill-tag">Process automation</span>
+            </div>
+        </div>
+
+        <div class="glass-card skill-group">
+            <h3 class="skill-group-title">Data, Cloud &amp; DevOps</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">SQL optimization</span>
+                <span class="skill-tag">Google Cloud</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Cloudflare</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">CI/CD</span>
+                <span class="skill-tag">Git</span>
+            </div>
+        </div>
+        </div>
+
+        <p class="skill-languages">Languages: Spanish (native) · English (B2)</p>
     </section>
 
     <section id="projects" class="projects-section">
@@ -1151,7 +1083,7 @@
                     </div>
 
                     <p>
-                        Photograph a receipt or say one sentence, and it writes the entry for you.
+                        Multimodal LLMs turn receipts, statements and plain sentences into multi-currency transactions.
                     </p>
 
                     <div class="project-links">
@@ -1174,7 +1106,7 @@
                     </div>
 
                     <p>
-                        Self-destructing file sharing over the sender's own Google Drive.
+                        Self-destructing Google Drive links with view limits, country and device rules, and an access log.
                     </p>
 
                     <div class="project-links">
@@ -1220,7 +1152,7 @@
                     </div>
 
                     <p>
-                        AI vote count for the 2025 Honduras election, read from the official actas.
+                        A local vision model read 18,854 official actas, each one checked against its own arithmetic.
                     </p>
 
                     <div class="project-links">
