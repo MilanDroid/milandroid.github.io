@@ -1,5 +1,5 @@
-// Spanish for mftp.html. Each key matches a data-i18n (or data-i18n-alt) attribute on the
-// page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
+// Spanish for projects/mftp.html. Each key matches a data-i18n (or data-i18n-alt) attribute on the
+// page, and the English is the page's own text. Shared switching logic lives in /assets/js/i18n.js.
 siteLanguage.setup({
     "page.title": "mftp | MilanDroid",
     "cli-tool-python-open-source": "Herramienta de línea de comandos &middot; Python &middot; código abierto",

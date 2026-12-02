@@ -1,5 +1,5 @@
 /* The blog's entry list: project write-ups and posts in one list, newest first. Each entry's box is a
-   .card from project.css, so this file only lays out the list and the type inside an entry. */
+   .card from page.css, so this file only lays out the list and the type inside an entry. */
 
 .post-list {
     list-style: none;

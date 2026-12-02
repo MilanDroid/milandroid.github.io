@@ -1,6 +1,6 @@
 // Spanish for blog/index.html. Each key matches a data-i18n attribute on the page, and the English is the
-// page's own text. Dates need no key: /i18n.js writes them out per language. Each summary repeats its
-// home page card in /index.es.js, so edit both together.
+// page's own text. Dates need no key: /assets/js/i18n.js writes them out per language. Each summary repeats its
+// home page card in /assets/js/es/index.js, so edit both together.
 siteLanguage.setup({
     'page.title': 'Blog | MilanDroid',
     'intro': 'Lo que construyo, explicado, de lo más nuevo a lo más viejo.',

@@ -1,5 +1,5 @@
 // Spanish for index.html. Each key matches a data-i18n attribute on the page, and the English is
-// the page's own text. Shared switching logic lives in /i18n.js.
+// the page's own text. Shared switching logic lives in /assets/js/i18n.js.
 siteLanguage.setup({
     'page.title': 'MilanDroid | Ingeniero Senior Full-Stack y de Productos con IA',
 

@@ -8,11 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
-    <link rel="stylesheet" href="project.css">
-    <link rel="stylesheet" href="/language-switch.css">
-    <script src="/i18n.js"></script>
-    <script src="/site-components.js"></script>
+    <link rel="icon" href="/assets/images/profile/profilex25.webp" type="image/webp">
+    <link rel="stylesheet" href="/assets/css/page.css">
+    <link rel="stylesheet" href="/assets/css/language-switch.css">
+    <script src="/assets/js/i18n.js"></script>
+    <script src="/assets/js/site-components.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -174,7 +174,7 @@
             </div>
         </div>
 
-        <div class="note" style="margin-top:1.5rem;" data-i18n="battery-health-shown-honestly-the-headline">
+        <div class="space-above note" data-i18n="battery-health-shown-honestly-the-headline">
             <strong>Battery health, shown honestly.</strong> The headline percentage is what macOS
             reports, and it is labelled as such. Underneath, hmon shows the raw ratio it was derived
             from &mdash; full charge against design capacity &mdash; because those two numbers
@@ -190,15 +190,15 @@
         </p>
         <div class="phone-row">
             <figure class="screenshot portrait">
-                <a href="/assets/hmon-popover.webp" target="_blank" rel="noopener">
-                    <img src="/assets/hmon-popover.webp" width="602" height="1856" loading="lazy"
+                <a href="/assets/images/projects/hmon-popover.webp" target="_blank" rel="noopener">
+                    <img src="/assets/images/projects/hmon-popover.webp" width="602" height="1856" loading="lazy"
                          alt="The hmon popover open under its menu bar item: CPU and GPU temperature, CPU load, memory, disk, network and battery health" data-i18n-alt="alt-the-hmon-popover-open-under-its">
                 </a>
                 <figcaption data-i18n="the-popover-open-under-its-menu"><strong>The popover</strong>, open under its menu bar item.</figcaption>
             </figure>
             <figure class="screenshot portrait">
-                <a href="/assets/hmon-sensors.webp" target="_blank" rel="noopener">
-                    <img src="/assets/hmon-sensors.webp" width="574" height="738" loading="lazy"
+                <a href="/assets/images/projects/hmon-sensors.webp" target="_blank" rel="noopener">
+                    <img src="/assets/images/projects/hmon-sensors.webp" width="574" height="738" loading="lazy"
                          alt="The All sensors list expanded: PMU die, calibration and device probes with their temperatures, each badged C for CPU or G for GPU" data-i18n-alt="alt-the-all-sensors-list-expanded-pmu">
                 </a>
                 <figcaption data-i18n="all-sensors-each-badged-c-or"><strong>All sensors</strong>, each badged C or G by silicon family.</figcaption>
@@ -245,6 +245,6 @@
 
 </main>
 
-<script src="hmon.es.js"></script>
+<script src="/assets/js/es/projects/hmon.js"></script>
 </body>
 </html>

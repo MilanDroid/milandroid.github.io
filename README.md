@@ -39,18 +39,19 @@ Every page reads in English and in Spanish.
 GitHub Pages serves the `main` branch at milandroid.dev (set by the `CNAME` file). A push to `main`
 is live within a couple of minutes.
 
-### Languages: `i18n.js`
+### Languages: `assets/js/i18n.js`
 
 - Text that changes with the language carries `data-i18n="key"`, and an image's description carries
   `data-i18n-alt="key"`.
-- Each page's Spanish sits beside it in `<page>.es.js`, which calls `siteLanguage.setup({ key: 'Spanish' })`.
+- Each page's Spanish lives in `assets/js/es/`, at the same path as the page (`projects/hmon.html` →
+  `assets/js/es/projects/hmon.js`), and calls `siteLanguage.setup({ key: 'Spanish' })`.
   The key `page.title` translates the browser tab's title.
 - Dates are written as `<time datetime="2026-08" data-i18n-date>` (or `2027-01-12` for a day) and are
   spelled out in each language by the browser, so they need no translation.
 - The first visit uses the browser's preferred languages. After that, the visitor's own pick is
   remembered in the browser (`localStorage`, key `milandroid.language`).
 
-### Shared parts: `site-components.js`
+### Shared parts: `assets/js/site-components.js`
 
 - `<site-topbar back="projects" action="source" action-href="https://github.com/...">` is the header
   of the project pages and the blog: the back link, the language switch and an optional button.
@@ -59,11 +60,17 @@ is live within a couple of minutes.
 - Both bring their own Spanish. They load in `<head>`, after `i18n.js`, so they appear as the page
   is read rather than popping in afterwards.
 
-### Styles
+### Styles and scripts
 
-- `index.html` carries its own styles, and an animated three.js background (loaded from cdnjs).
-- `projects/project.css` styles the project pages and the blog.
-- `language-switch.css` styles the switch everywhere.
+Pages hold only HTML: no `<style>` blocks, no `style="..."` attributes and no inline scripts. Everything
+else is a file in `assets/`, grouped by type.
+
+- `assets/css/home.css` styles the home page; `assets/js/home-background.js` draws its animated
+  three.js background (three.js is loaded from cdnjs).
+- `assets/css/page.css` styles the project pages and the blog, and `assets/css/blog.css` adds the
+  blog's list on top of it.
+- `assets/css/language-switch.css` styles the switch everywhere.
+- `home.css` and `page.css` each define the site's colour tokens; change a shared one in both.
 
 ### Analytics
 
@@ -72,18 +79,21 @@ Cloudflare Web Analytics on every page. It sets no cookies.
 ## What is where
 
 ```
-index.html, index.es.js     home page and its Spanish
-blog/                       the blog list (index.html, index.es.js, blog.css)
-projects/                   one page per project, its Spanish beside it, and project.css
-i18n.js                     English/Spanish switching
-site-components.js          the shared header and language switch
-language-switch.css         the switch's styles
-assets/                     images used by the pages
+index.html                  home page
+blog/index.html             the blog list
+projects/                   one page per project
+assets/
+  css/                      home.css, page.css, blog.css, language-switch.css
+  js/                       i18n.js (switching), site-components.js (shared header and switch),
+                            home-background.js
+  js/es/                    each page's Spanish, at the page's own path
+  images/projects/          screenshots
+  images/logos/             technology and contact logos
+  images/profile/           profile photos and the site icon
 CNAME                       the custom domain for GitHub Pages
 ```
 
-`assets/` also still holds files from the site's first version (2023), such as `HomeView-*.js` and
-`index-*.js`, that no page uses any more.
+The pages stay at the top so their addresses (`/projects/hmon.html`, `/blog/`) never change.
 
 ## Working on it
 
@@ -94,15 +104,17 @@ python3 -m http.server 8765
 ```
 
 Then open http://localhost:8765. Open pages through the server, not as files: pages load shared files
-by absolute paths like `/i18n.js`, which do not resolve from `file://`.
+by absolute paths like `/assets/js/i18n.js`, which do not resolve from `file://`.
 
 ### Add a project
 
 1. Copy a page in `projects/` and replace its content. Keep the `<head>`, `<site-topbar>` and footer,
-   and point the script at the end to the new page's Spanish file.
-2. Mark translatable text with `data-i18n` and write the Spanish in `projects/<name>.es.js`.
-3. Add a card to `index.html` (Spanish in `index.es.js`) and an entry to `blog/index.html` (Spanish
-   in `blog/index.es.js`). The card and the entry share the same summary, so keep the two in step.
+   and point the script at the end to the new page's Spanish file. Put its images in
+   `assets/images/projects/`.
+2. Mark translatable text with `data-i18n` and write the Spanish in `assets/js/es/projects/<name>.js`.
+3. Add a card to `index.html` (Spanish in `assets/js/es/index.js`; the card's image is a
+   `.project-image-<name>` rule in `home.css`) and an entry to `blog/index.html` (Spanish in
+   `assets/js/es/blog.js`). The card and the entry share the same summary, so keep the two in step.
 
 ### Add a post
 

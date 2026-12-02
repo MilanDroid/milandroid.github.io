@@ -3,7 +3,7 @@
 // English is written in the HTML itself, so a page still reads correctly without JavaScript and search
 // engines index the English. This script only swaps Spanish in: each element marked data-i18n="key"
 // keeps its English, and the page hands over its Spanish text by the same keys. The shared page parts
-// in /site-components.js hand over theirs through addSpanish().
+// in /assets/js/site-components.js hand over theirs through addSpanish().
 //
 // The first visit follows the browser's language settings; after that the visitor's own pick wins.
 (function () {
@@ -58,7 +58,7 @@
         return new Intl.DateTimeFormat(language, parts).format(date);
     }
 
-    // Spanish for the shared page parts in /site-components.js, which register it before any page calls setup().
+    // Spanish for the shared page parts in /assets/js/site-components.js, which register it before any page calls setup().
     const sharedSpanishByKey = {};
 
     function addSpanish(spanishByKey) {

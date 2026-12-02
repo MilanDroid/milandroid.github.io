@@ -1,5 +1,5 @@
-// Spanish for elecciones-hn-2025.html. Each key matches a data-i18n (or data-i18n-alt) attribute on the
-// page, and the English is the page's own text. Shared switching logic lives in /i18n.js.
+// Spanish for projects/elecciones-hn-2025.html. Each key matches a data-i18n (or data-i18n-alt) attribute on the
+// page, and the English is the page's own text. Shared switching logic lives in /assets/js/i18n.js.
 siteLanguage.setup({
     "page.title": "Elecciones HN 2025 | MilanDroid",
     "civic-data-2025": "Datos cívicos &middot; 2025",

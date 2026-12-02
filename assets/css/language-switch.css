@@ -1,6 +1,6 @@
 /* The EN | ES switch in every page's header. Shared by the home page and the project pages, which
    both define the colour tokens used here. Its markup comes from <site-language-switch> in
-   /site-components.js; the switching itself lives in /i18n.js. */
+   /assets/js/site-components.js; the switching itself lives in /assets/js/i18n.js. */
 
 /* The custom element only carries the markup; the .language-switch inside it is what lays out. */
 site-language-switch {

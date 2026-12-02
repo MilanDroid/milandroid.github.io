@@ -3,10 +3,10 @@
 //   <site-language-switch></site-language-switch>
 //   <site-topbar back="projects" action="source" action-href="https://github.com/..."></site-topbar>
 //
-// They render plain markup into the page, with no shadow DOM, so the site's stylesheets and /i18n.js
+// They render plain markup into the page, with no shadow DOM, so the site's stylesheets and /assets/js/i18n.js
 // treat it like any other markup. Each brings its own Spanish, so no page has to repeat it.
 //
-// Load this in <head>, after /i18n.js. An element defined before the parser reaches it renders on the
+// Load this in <head>, after /assets/js/i18n.js. An element defined before the parser reaches it renders on the
 // spot, so the page never jumps when it appears, and its text is in place by the time the page's
 // Spanish file calls siteLanguage.setup(). Without JavaScript these parts do not appear at all.
 (function () {
