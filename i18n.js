@@ -46,14 +46,26 @@
         return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
     }
 
+    // isoDate: '2026-08' for an entry dated by month, '2027-01-12' for one dated by day.
+    // Returns e.g. 'August 2026' / 'agosto de 2026', so a new entry never needs a Spanish date string.
+    function formatEntryDate(isoDate, language) {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        // Built from its parts in local time: parsing '2026-03-01' directly reads it as UTC midnight,
+        // which is still February in the Americas.
+        const date = new Date(year, month - 1, day || 1);
+        const parts = day ? { year: 'numeric', month: 'long', day: 'numeric' } : { year: 'numeric', month: 'long' };
+        return new Intl.DateTimeFormat(language, parts).format(date);
+    }
+
     // spanishByKey: { key: 'Spanish HTML' } for every data-i18n and data-i18n-alt key on the page,
-    // plus 'page.title'.
+    // plus 'page.title'. Dates marked <time datetime="…" data-i18n-date> need no key.
     function setup(spanishByKey) {
         const translatableElements = Array.from(document.querySelectorAll('[data-i18n]'));
         const englishByElement = new Map(translatableElements.map(element => [element, element.innerHTML]));
         const describedImages = Array.from(document.querySelectorAll('[data-i18n-alt]'));
         const englishAltByImage = new Map(describedImages.map(image => [image, image.getAttribute('alt')]));
         const englishTitle = document.title;
+        const entryDates = Array.from(document.querySelectorAll('time[data-i18n-date]'));
         const switchButtons = Array.from(document.querySelectorAll('[data-language]'));
 
         function apply(language) {
@@ -68,6 +80,10 @@
 
             for (const image of describedImages) {
                 image.setAttribute('alt', textFor(image.dataset.i18nAlt, englishAltByImage.get(image)));
+            }
+
+            for (const time of entryDates) {
+                time.textContent = formatEntryDate(time.getAttribute('datetime'), language);
             }
 
             document.title = textFor('page.title', englishTitle);
@@ -88,5 +104,5 @@
         apply(chooseLanguage(readSavedLanguage(), browserLanguages()));
     }
 
-    window.siteLanguage = { setup, chooseLanguage };
+    window.siteLanguage = { setup, chooseLanguage, formatEntryDate };
 })();

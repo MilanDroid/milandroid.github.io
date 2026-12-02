@@ -43,4 +43,5 @@ siteLanguage.setup({
     'projects.elecciones': 'Un modelo de visión local leyó 18,854 actas oficiales y validó la aritmética de cada una.',
     'projects.hmon': 'Monitor en la barra de menú de macOS para temperatura, CPU, memoria, disco y batería.',
     'projects.mftp': 'Cliente FTP de línea de comandos con subidas y borrados recursivos y una sincronización real.',
+    'projects.allByDate': 'Todo, por fecha &rarr;',
 });

@@ -1,0 +1,45 @@
+/* The blog's entry list: project write-ups and posts in one list, newest first. Each entry's box is a
+   .card from project.css, so this file only lays out the list and the type inside an entry. */
+
+.post-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    /* A one-line summary stretched across the full page width reads as a banner, not a list. */
+    max-width: 760px;
+    padding-bottom: 3rem;
+}
+
+.post {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.post:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+/* .card p sets a muted 0.85rem; the meta line and the summary each step off from it. */
+.card .post-meta {
+    font-size: 0.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.post-tag {
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-green);
+}
+
+.post-title {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+}
+
+.card .post-summary {
+    font-size: 0.9rem;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | MilanDroid</title>
+    <meta name="description" content="Write-ups on what MilanDroid builds, newest first.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/profilex25.webp" type="image/webp">
+    <link rel="stylesheet" href="/projects/project.css">
+    <link rel="stylesheet" href="/language-switch.css">
+    <link rel="stylesheet" href="blog.css">
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ada0aabcde047e1b8abd1b683951ac5"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a href="/index.html" class="back-link">&larr; <span class="back-link-label" data-i18n="back-link">Back to home</span></a>
+        <div class="topbar-actions">
+            <div class="language-switch" role="group" aria-label="Language / Idioma">
+                <button type="button" data-language="en" aria-pressed="true">EN</button>
+                <button type="button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section class="hero">
+        <h1>Blog</h1>
+        <p class="lede" data-i18n="intro">Write-ups on what I build, newest first.</p>
+    </section>
+
+    <!-- Newest first. A project is dated by the month it started; a post will carry its full day
+         (datetime="2027-01-12"). Each summary repeats its home page card, so edit both together. -->
+    <ol class="post-list">
+        <li>
+            <a class="card post" href="/projects/burnedfile.html">
+                <p class="post-meta">
+                    <time datetime="2026-08" data-i18n-date>August 2026</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">Burnedfile</h2>
+                <p class="post-summary" data-i18n="summary.burnedfile">Self-destructing Google Drive links with view limits, country and device rules, and an access log.</p>
+            </a>
+        </li>
+        <li>
+            <a class="card post" href="/projects/hmon.html">
+                <p class="post-meta">
+                    <time datetime="2026-05" data-i18n-date>May 2026</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">hmon</h2>
+                <p class="post-summary" data-i18n="summary.hmon">A macOS menu bar monitor for temperature, CPU, memory, disk and battery.</p>
+            </a>
+        </li>
+        <li>
+            <a class="card post" href="/projects/elecciones-hn-2025.html">
+                <p class="post-meta">
+                    <time datetime="2025-12" data-i18n-date>December 2025</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">Elecciones HN 2025</h2>
+                <p class="post-summary" data-i18n="summary.elecciones">A local vision model read 18,854 official actas, each one checked against its own arithmetic.</p>
+            </a>
+        </li>
+        <li>
+            <a class="card post" href="/projects/mftp.html">
+                <p class="post-meta">
+                    <time datetime="2025-11" data-i18n-date>November 2025</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">mftp</h2>
+                <p class="post-summary" data-i18n="summary.mftp">A command-line FTP client with recursive uploads, deletes and a real sync.</p>
+            </a>
+        </li>
+        <li>
+            <a class="card post" href="/projects/uigrid.html">
+                <p class="post-meta">
+                    <time datetime="2025-11" data-i18n-date>November 2025</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">UIGrid</h2>
+                <p class="post-summary" data-i18n="summary.uigrid">Tool to preview websites on different screen sizes in a unified grid view</p>
+            </a>
+        </li>
+        <li>
+            <a class="card post" href="/projects/manyue.html">
+                <p class="post-meta">
+                    <time datetime="2025-09" data-i18n-date>September 2025</time>
+                    &middot; <span class="post-tag" data-i18n="tag.project">Project</span>
+                </p>
+                <h2 class="post-title">Manyue</h2>
+                <p class="post-summary" data-i18n="summary.manyue">Multimodal LLMs turn receipts, statements and plain sentences into multi-currency transactions.</p>
+            </a>
+        </li>
+    </ol>
+
+    <div class="foot wrap" data-i18n="foot">
+        <span>Blog &mdash; MilanDroid</span>
+        <span><a href="/index.html">Home</a></span>
+    </div>
+
+</main>
+
+<script src="/i18n.js"></script>
+<script src="index.es.js"></script>
+</body>
+</html>

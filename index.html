@@ -484,6 +484,11 @@
             gap: 2rem;
         }
 
+        .projects-more {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
         .project-card {
             height: 320px;
             padding: 0;
@@ -714,6 +719,13 @@
             .about-content {
                 grid-template-columns: 1fr;
             }
+
+            /* Upright tablets get the phone header. The logo, four menu links and the language switch
+               do not share their row: in Spanish "Sobre mí" broke onto two lines and ran into the logo.
+               The blog stays reachable from the link under the project cards. */
+            nav ul {
+                display: none;
+            }
         }
 
         @media (max-width: 768px) {
@@ -730,10 +742,6 @@
             header {
                 flex-wrap: wrap;
                 row-gap: 1rem;
-            }
-
-            nav ul {
-                display: none;
             }
 
             .mobile-menu-btn {
@@ -913,6 +921,7 @@
                 <li><a href="#about" data-i18n="nav.about">About</a></li>
                 <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
                 <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="/blog/">Blog</a></li>
                 <!--                <li><a href="#contact">Contact</a></li>-->
             </ul>
             <!-- Outside the link list so it stays visible on phones, where the list is hidden. -->
@@ -1234,6 +1243,11 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <!-- The way into the blog on phones and upright tablets, where the top menu is hidden. -->
+        <div class="projects-more">
+            <a href="/blog/" class="project-link" data-i18n="projects.allByDate">Everything by date &rarr;</a>
         </div>
     </section>
 
